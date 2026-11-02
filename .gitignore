@@ -1,0 +1,23 @@
+# IDE / 编辑器
+.idea/
+*.iml
+.vscode/
+
+# 操作系统
+.DS_Store
+Thumbs.db
+
+# 日志
+logs/
+*.log
+
+# 依赖与构建产物
+node_modules/
+target/
+dist/
+
+# 本地环境配置
+.env
+.env.local
+application-local.yaml
+application-local.yml

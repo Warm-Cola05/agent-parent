@@ -1,0 +1,57 @@
+server:
+  port: 8080
+  # Netty 服务端网络与长连接容器调优配置
+  netty:
+    connection-timeout: 30000ms # 服务端客户端连接握手超时
+    idle-timeout: 60000ms       # 闲置无数据传输通道切断时间
+
+spring:
+  application:
+    name: agent-admin
+  profiles:
+    active: dev
+  main:
+    allow-circular-references: true
+  ai:
+    mcp:
+      client:
+        enabled: false # 默认为 false，按需在多环境配置中开启或指定连接节点
+        name: agent-admin
+        version: 1.0.0
+        type: SYNC
+        request-timeout: 10s
+      server:
+        enabled: false # 默认为 false，作为独立 MCP Server 节点对外提供工具时可开启
+        name: enterprise-legal-mcp-server
+        version: 1.0.0
+  codec:
+    max-in-memory-size: 16MB   # 全局响应式数据编解码内存缓冲区上限 (16MB)
+  cache:
+    type: REDIS
+    redis:
+      time-to-live: 1h
+
+# Reactor Netty 连接池调度策略
+reactor:
+  netty:
+    pool:
+      leasingStrategy: fifo    # 连接池分配策略：先进先出 (FIFO)，保障连接负载均匀
+
+
+logging:
+  file:
+    name: logs/${spring.application.name}.log # 日志文件名，存储在当前工程 logs 目录下
+
+# MyBatis Plus 的配置项
+mybatis-plus:
+  configuration:
+    map-underscore-to-camel-case: true # 虽然默认为 true ，但是还是显示去指定下。
+  global-config:
+    db-config:
+      id-type: NONE # “智能”模式
+      logic-delete-value: 1 # 逻辑已删除值(默认为 1)
+      logic-not-delete-value: 0 # 逻辑未删除值(默认为 0)
+    banner: false # 关闭控制台的 Banner 打印
+mybatis-plus-join:
+  banner: false # 关闭控制台的 Banner 打印
+

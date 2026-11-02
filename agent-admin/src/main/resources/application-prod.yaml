@@ -1,0 +1,63 @@
+#################### 数据库 & Redis 配置 ####################
+spring:
+  ai:
+    # 向量存储
+    vectorstore:
+      qdrant:
+        initialize-schema: true
+        collection-name: knowledge_segment
+        host: qdrant
+        port: 6334
+        api-key: 'your-password'
+    dashscope:
+      api-key: temp-key-placeholder
+    deepseek:
+      api-key: temp-key-placeholder
+    openai:
+      api-key: temp-key-placeholder
+    zhipuai:
+      api-key: temp-key-placeholder
+
+  # 排除不用的自动配置
+  autoconfigure:
+    exclude:
+      - org.springframework.ai.vectorstore.qdrant.autoconfigure.QdrantVectorStoreAutoConfiguration
+
+  datasource:
+    url: jdbc:mysql://mysql8:3306/agent-law?useSSL=false&serverTimezone=Asia/Shanghai&allowPublicKeyRetrieval=true&nullCatalogMeansCurrent=true&rewriteBatchedStatements=true
+    username: sky
+    password: 'your-password'
+    driver-class-name: com.mysql.cj.jdbc.Driver
+    hikari:
+      minimum-idle: 10
+      maximum-pool-size: 20
+      connection-timeout: 60000
+      idle-timeout: 600000
+      max-lifetime: 1800000
+      connection-test-query: SELECT 1 FROM DUAL
+
+  data:
+    redis:
+      host: redis
+      port: 6379
+      database: 1
+      password: 'your-password'
+      timeout: 3000ms
+      lettuce:
+        pool:
+          max-active: 10
+          max-idle: 5
+          min-idle: 2
+          max-wait: 5000ms
+minio:
+  endpoint: ${MINIO_ENDPOINT:http://localhost:9000}
+  accessKey: admin
+  secretKey: 'your-password'
+  bucketName: agent-assets
+
+# 网页实时搜索工具配置
+web-search:
+  enable: true
+  api-key: "<your-bocha-api-key>"
+  url: "https://api.bochaai.com/v1/web-search"
+
