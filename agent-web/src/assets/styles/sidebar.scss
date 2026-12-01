@@ -1,0 +1,109 @@
+@use "variables" as *;
+
+#app {
+  .main-container {
+    min-height: 100%;
+    transition: margin-left .28s;
+    margin-left: $sideBarWidth;
+    position: relative;
+  }
+
+  .sidebar-container {
+    transition: width 0.28s;
+    width: $sideBarWidth !important;
+    background-color: $menuBg !important;
+    backdrop-filter: blur(25px) saturate(180%);
+    border-right: 1px solid rgba(255, 255, 255, 0.08);
+    height: 100%;
+    position: fixed;
+    font-size: 0;
+    top: 0;
+    bottom: 0;
+    left: 0;
+    z-index: 1001;
+    overflow: hidden;
+
+    // Reset Element UI Menu
+    .horizontal-collapse-transition {
+      transition: 0s width ease-in-out, 0s padding-left ease-in-out, 0s padding-right ease-in-out;
+    }
+
+    .scrollbar-wrapper {
+      overflow-x: hidden !important;
+    }
+
+    .el-scrollbar__bar.is-vertical {
+      right: 0px;
+    }
+
+    .el-scrollbar {
+      height: 100%;
+    }
+
+    &.has-logo {
+      .el-scrollbar {
+        height: calc(100% - 50px);
+      }
+    }
+
+    .is-horizontal {
+      display: none;
+    }
+
+    a {
+      display: inline-block;
+      width: 100%;
+      overflow: hidden;
+      text-decoration: none;
+    }
+
+    .el-menu {
+      border: none;
+      height: 100%;
+      width: 100% !important;
+      background-color: transparent !important;
+      padding: 12px 0;
+      box-sizing: border-box;
+    }
+
+    // Inset Apple macOS Finder-style floating items
+    .el-menu-item, .el-sub-menu__title {
+      color: $menuText !important;
+      background-color: transparent !important;
+      margin: 4px 12px;
+      height: 40px !important;
+      line-height: 40px !important;
+      border-radius: 8px !important;
+      font-size: 14px;
+      transition: all 0.2s cubic-bezier(0.25, 0.8, 0.25, 1) !important;
+      display: flex;
+      align-items: center;
+
+      &:hover {
+        background-color: $menuHoverBg !important;
+        color: #ffffff !important;
+      }
+    }
+
+    .el-menu-item.is-active {
+      color: $menuActiveText !important;
+      background: linear-gradient(135deg, #007aff 0%, #005ecb 100%) !important;
+      box-shadow: 0 4px 10px rgba(0, 122, 255, 0.3);
+      font-weight: 500;
+    }
+  }
+
+  .hideSidebar {
+    .main-container {
+      margin-left: $sideBarWidthCollapsed;
+    }
+
+    .sidebar-container {
+      width: $sideBarWidthCollapsed !important;
+
+      .el-menu-item, .el-sub-menu__title {
+        margin: 4px 8px;
+      }
+    }
+  }
+}
